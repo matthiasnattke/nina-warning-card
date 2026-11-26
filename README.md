@@ -33,7 +33,7 @@ Shows official warnings from the **NINA** integration (German federal warning ap
 
 ### 2. Manual installation
 
-1. Download `nina-warning-card.js` from the latest [release](https://github.com/matthiasnattke/nina-warning-card/releases/latest).
+1. Download [`nina-warning-card.js`](https://github.com/matthiasnattke/nina-warning-card/raw/main/nina-warning-card.js).
 2. Copy it to `<config>/www/`.
 3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/nina-warning-card.js` as *JavaScript module*.
 4. Reload the browser.
