@@ -67,6 +67,15 @@ Tip: put the card at the top of a dashboard and make it visible only while a war
 
 Amtliche Warnungen aus der NINA-Integration für mehrere Orte zusammengefasst: gleiche Warnung nur einmal mit allen Orten, Farbe nach Schweregrad, Symbol nach Art, Zeiten in Klartext. Ohne Warnung blendet sich die Karte aus.
 
+## Accessibility and languages
+
+- Everything that can be tapped also works with the keyboard (Tab, Enter, Space) and shows a visible focus.
+- Drawings and fields have names for screen readers.
+- Animations stop when the system asks for reduced motion.
+- Text contrast is checked in the light and dark default theme (WCAG AA).
+- Times follow your Home Assistant profile (12 or 24 hours). NINA covers Germany only.
+- Texts are available in English and German; other languages fall back to English. Translations are welcome as a pull request.
+
 ## ☕ Support this project
 
 I build these cards in my free time. If one of them makes your dashboard nicer, you are welcome to buy me a coffee – completely voluntary, and thank you!

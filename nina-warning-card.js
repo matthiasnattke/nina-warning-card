@@ -25,6 +25,41 @@ const nwcPlaces = (h) => {
   Object.keys((h && h.states) || {}).forEach((i) => { const m = /^binary_sensor\.warning_(.+)_(\d+)$/.exec(i), e = h.entities && h.entities[i]; if (!m || (e && e.platform && e.platform !== 'nina')) return; const p = (o[m[1]] = o[m[1]] || { name: m[1].split('_').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '), prefix: m[1], slots: 0 }); p.slots = Math.max(p.slots, Number(m[2])); });
   return Object.values(o);
 };
+// Numbers and times follow the user's Home Assistant profile (number format, 12/24 hours).
+let NWC_F = { n: 'en', t: {} }, NWC_L = null;
+const NWC_SYNC = (h) => {
+  const l = (h && h.locale) || null; if (!l || l === NWC_L) return; NWC_L = l;
+  const num = { comma_decimal: 'en-US', decimal_comma: 'de', space_comma: 'fr', quote_decimal: 'de-CH', system: undefined }, f = l.number_format in num ? num[l.number_format] : l.language || 'en';
+  let n = f; try { new Intl.NumberFormat(f); } catch (e) { n = 'en'; }
+  NWC_F = { n, t: l.time_format === '12' ? { hour: 'numeric', hour12: true } : l.time_format === '24' ? { hourCycle: 'h23' } : {} };
+};
+// Accessibility: keyboard operation, names for screen readers, visible focus, no motion when the system asks for it.
+const NWC_A11Y = (card, o) => {
+  const root = card.shadowRoot; if (!root || root._a11y) return; root._a11y = true;
+  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
+  const all = (q) => (q ? [...root.querySelectorAll(q)] : []), set = (e, k, v) => { if (v && !e.hasAttribute(k)) e.setAttribute(k, v); }, txt = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
+  const foc = () => all('button,a[href],input,select,[tabindex="0"]');
+  // Name of a field or group: the label in front of it; for a switch the chosen side.
+  const before = (e) => { for (let n = e; n && n !== root; n = n.parentNode) for (let p = n.previousElementSibling; p; p = p.previousElementSibling) if (p.matches(o.label)) return txt(p.querySelector('.on') || p); return ''; };
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let last = null;
+  const run = () => {
+    all(o.keys).forEach((e) => { if (!e.matches('button,a')) { set(e, 'tabindex', '0'); set(e, 'role', 'button'); } });
+    all(o.toggles).forEach((e) => set(e, 'aria-pressed', String(e.classList.contains('on'))));
+    all(o.hide).forEach((e) => set(e, 'aria-hidden', 'true'));
+    all(o.alert).forEach((e) => set(e, 'role', 'alert'));
+    if (o.label) { all('input:not([type=checkbox]),select').forEach((e) => set(e, 'aria-label', before(e))); all(o.groups).forEach((e) => { set(e, 'role', 'group'); set(e, 'aria-label', before(e)); }); }
+    all('svg').forEach((e) => { const n = o.svg ? o.svg(e, txt, card) : ''; if (n) { set(e, 'role', 'img'); set(e, 'aria-label', n); } else if (!e.hasAttribute('role')) set(e, 'aria-hidden', 'true'); });
+    if (o.more) o.more(root, set, card);
+    if (calm) all('animate,animateTransform,animateMotion').forEach((e) => e.remove());
+    // The card is redrawn on updates: give the focus back to the same control.
+    if (last && !last.el.isConnected && !root.activeElement) { const n = foc()[last.i]; if (n && n.tagName === last.el.tagName) setTimeout(() => { if (n.isConnected && !root.activeElement) n.focus({ preventScroll: true }); }); else last = null; }
+  };
+  root.addEventListener('focusin', (e) => { last = { el: e.target, i: foc().indexOf(e.target) }; });
+  root.addEventListener('focusout', (e) => { const el = e.target; setTimeout(() => { if (last && last.el === el && el.isConnected) last = null; }); });
+  root.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && o.keys && t.matches(o.keys) && !t.matches('button,a')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })); } });
+  new MutationObserver(run).observe(root, { childList: true }); run();
+};
 class NinaWarningCard extends HTMLElement {
   static getStubConfig(h) { const p = nwcPlaces(h); return { places: p.length ? p : [{ name: 'My town', prefix: '' }] }; }
   static getConfigForm() {
@@ -37,7 +72,7 @@ class NinaWarningCard extends HTMLElement {
       computeLabel: (s) => T[s.name], computeHelper: (s) => T[s.name + '_'],
     };
   }
-  setConfig(c) { if (!c || !Array.isArray(c.places) || !c.places.length) throw new Error('places is required'); this._c = c; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); }
+  setConfig(c) { if (!c || !Array.isArray(c.places) || !c.places.length) throw new Error('places is required'); this._c = c; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); NWC_A11Y(this, { hide: '.ic', more: (r, set) => r.querySelectorAll('a.mo').forEach((a) => set(a, 'aria-label', a.textContent.replace('›', '').trim() + ': ' + a.parentNode.querySelector('.hd').textContent)) }); }
   getCardSize() { return 3; }
   getGridOptions() { return { columns: 'full', rows: 'auto' }; }
   _keys(k) { const o = this._c.keys && this._c.keys[k]; return o ? [].concat(o) : NWC_KEYS[k]; }
@@ -46,7 +81,7 @@ class NinaWarningCard extends HTMLElement {
     this._c.places.forEach((p) => { for (let i = 1; i <= (p.slots || 5); i++) { a.push('binary_sensor.warning_' + p.prefix + '_' + i); Object.keys(NWC_KEYS).forEach((k) => this._keys(k).forEach((s) => a.push('sensor.' + p.prefix + '_' + s + '_' + i))); } });
     return a;
   }
-  set hass(h) { this._h = h; const sig = this._ents().map((e) => { const s = h.states[e]; return s ? s.state + (s.attributes.id || '') : '-'; }).join('|') + NWC_LANG(h); if (sig === this._sig) return; this._sig = sig; this._render(); }
+  set hass(h) { NWC_SYNC(h); this._h = h; const sig = this._ents().map((e) => { const s = h.states[e]; return s ? s.state + (s.attributes.id || '') : '-'; }).join('|') + NWC_LANG(h); if (sig === this._sig) return; this._sig = sig; this._render(); }
   _render() {
     const h = this._h, c = this._c, T = NWC_I18N[NWC_LANG(h)], loc = (h.locale && h.locale.language) || h.language || 'en';
     const S = (e) => h.states[e], ok = (s) => s && !['unknown', 'unavailable', ''].includes(s.state);
@@ -66,7 +101,7 @@ class NinaWarningCard extends HTMLElement {
     const icon = (t) => (KIND.find((k) => k[0].test(t)) || [0, '⚠️'])[1];
     const short = (t) => String(t).replace(/^amtliche\s+(unwetter)?warnung\s+vor\s+/i, '').replace(/^(unwetter)?warnung\s+vor\s+/i, '');
     const nice = (t) => { const s = short(t); return s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s; };
-    const fmt = (v) => { if (!v) return ''; const d = new Date(v); if (isNaN(d)) return ''; const now = new Date(), same = d.toDateString() === now.toDateString(), tom = new Date(now.getTime() + 864e5).toDateString() === d.toDateString(); return (same ? T.today + ' ' : tom ? T.tomorrow + ' ' : d.toLocaleDateString(loc, { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' ') + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) + T.clock; };
+    const fmt = (v) => { if (!v) return ''; const d = new Date(v); if (isNaN(d)) return ''; const now = new Date(), same = d.toDateString() === now.toDateString(), tom = new Date(now.getTime() + 864e5).toDateString() === d.toDateString(); return (same ? T.today + ' ' : tom ? T.tomorrow + ' ' : d.toLocaleDateString(loc, { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' ') + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', ...NWC_F.t }) + T.clock; };
     const list = [...W.values()].sort((a, b) => (RANK[b.sev] || 0) - (RANK[a.sev] || 0));
     const all = c.places.map((p) => p.name);
     if (!list.length) { this.shadowRoot.innerHTML = c.show_empty ? `<style>ha-card{padding:14px 16px;font-size:15px;color:var(--secondary-text-color)}</style><ha-card>${esc(T.none(all.join(' & ')))}</ha-card>` : ''; this.style.display = c.show_empty ? '' : 'none'; return; }
