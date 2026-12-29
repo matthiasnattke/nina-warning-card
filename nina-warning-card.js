@@ -1,7 +1,7 @@
 /* NINA Warning Card – official warnings (German NINA integration) for several places, merged.
    The same warning (same ID) is shown once with all affected places. Colour by severity, icon by type.
    MIT License – see LICENSE */
-const NWC_VERSION = '1.0.0';
+const NWC_VERSION = '1.1.0';
 const NWC_LANG = (h) => { const l = ((h && ((h.locale && h.locale.language) || h.language)) || 'en').slice(0, 2); return l === 'de' ? 'de' : 'en'; };
 const NWC_I18N = {
   en: { warning: 'Warning', sev: { minor: 'Minor', moderate: 'Moderate', severe: 'Severe', extreme: 'Extreme' }, from: 'from', until: 'until', today: 'today', tomorrow: 'tomorrow', clock: '', details: 'Details ›', none: (p) => `✅ No official warnings for ${p}` },
@@ -13,8 +13,30 @@ const NWC_KEYS = {
   start: ['start'], end: ['lauft_ab', 'expires', 'expiry'], url: ['weitere_informationen_url', 'more_information_url', 'more_info_url', 'web'],
 };
 const NWC_ATTR = { head: 'headline', sender: 'sender', sev: 'severity', start: 'start', end: 'expires', url: 'web' };
+// Labels of the visual editor follow the language of the Home Assistant user.
+const NWC_UI = (o) => { const el = document.querySelector('home-assistant'); return o[NWC_LANG(el && el.hass)]; };
+const NWC_FORM = {
+  en: { places: 'Places', places_: 'The prefix is the part of the entity ID between binary_sensor.warning_ and _1', name: 'Name', prefix: 'Entity ID prefix', slots: 'Warning slots', show_empty: 'Also show when there are no warnings' },
+  de: { places: 'Orte', places_: 'Der Anfang ist der Teil der Entitäts-ID zwischen binary_sensor.warning_ und _1', name: 'Name', prefix: 'Anfang der Entitäts-ID', slots: 'Warnplätze', show_empty: 'Auch ohne Warnungen anzeigen' },
+};
+// Places of the NINA integration: one per prefix, with the number of warning slots.
+const nwcPlaces = (h) => {
+  const o = {};
+  Object.keys((h && h.states) || {}).forEach((i) => { const m = /^binary_sensor\.warning_(.+)_(\d+)$/.exec(i), e = h.entities && h.entities[i]; if (!m || (e && e.platform && e.platform !== 'nina')) return; const p = (o[m[1]] = o[m[1]] || { name: m[1].split('_').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '), prefix: m[1], slots: 0 }); p.slots = Math.max(p.slots, Number(m[2])); });
+  return Object.values(o);
+};
 class NinaWarningCard extends HTMLElement {
-  static getStubConfig() { return { places: [{ name: 'My town', prefix: '' }] }; }
+  static getStubConfig(h) { const p = nwcPlaces(h); return { places: p.length ? p : [{ name: 'My town', prefix: '' }] }; }
+  static getConfigForm() {
+    const T = NWC_UI(NWC_FORM);
+    return {
+      schema: [
+        { name: 'places', required: true, selector: { object: { multiple: true, label_field: 'name', description_field: 'prefix', fields: { name: { label: T.name, required: true, selector: { text: {} } }, prefix: { label: T.prefix, required: true, selector: { text: {} } }, slots: { label: T.slots, selector: { number: { mode: 'box', min: 1, max: 20 } } } } } } },
+        { name: 'show_empty', selector: { boolean: {} } },
+      ],
+      computeLabel: (s) => T[s.name], computeHelper: (s) => T[s.name + '_'],
+    };
+  }
   setConfig(c) { if (!c || !Array.isArray(c.places) || !c.places.length) throw new Error('places is required'); this._c = c; if (!this.shadowRoot) this.attachShadow({ mode: 'open' }); }
   getCardSize() { return 3; }
   getGridOptions() { return { columns: 'full', rows: 'auto' }; }
@@ -68,5 +90,5 @@ ha-card{padding:0;display:flex;flex-direction:column;gap:8px;background:transpar
 }
 if (!customElements.get('nina-warning-card')) customElements.define('nina-warning-card', NinaWarningCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'nina-warning-card')) window.customCards.push({ type: 'nina-warning-card', name: 'NINA Warning Card', description: 'Official warnings (NINA) for several places, merged and coloured by severity' });
+if (!window.customCards.some((c) => c.type === 'nina-warning-card')) window.customCards.push({ type: 'nina-warning-card', name: 'NINA Warning Card', description: 'Official warnings (NINA) for several places, merged and coloured by severity', getEntitySuggestion: (h, id) => { const all = nwcPlaces(h), p = all.find((x) => id.startsWith(`binary_sensor.warning_${x.prefix}_`) && /^\d+$/.test(id.slice(`binary_sensor.warning_${x.prefix}_`.length))); if (!p) return null; const type = 'custom:nina-warning-card', de = NWC_LANG(h) === 'de'; return all.length > 1 ? [{ label: p.name, config: { type, places: [p], show_empty: true } }, { label: de ? 'Alle Orte' : 'All places', config: { type, places: all, show_empty: true } }] : { config: { type, places: [p], show_empty: true } }; } });
 console.info(`%c NINA-WARNING-CARD %c ${NWC_VERSION} `, 'color:#fff;background:#e5484d;font-weight:700', 'color:#e5484d;background:#fff');

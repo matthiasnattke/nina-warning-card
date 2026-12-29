@@ -42,6 +42,8 @@ Set up the [NINA integration](https://www.home-assistant.io/integrations/nina/) 
 
 ## Options
 
+All common options can be set in the **visual editor** (English and German). Only the sensor suffixes (`keys`) still need the code editor. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick a warning of the NINA integration.
+
 | Option | Description |
 |---|---|
 | `places` | List of `{name, prefix, slots}` (required). `prefix` is the part of the entity IDs between `binary_sensor.warning_` and `_1`. `slots` = number of warning slots (default 5) |
