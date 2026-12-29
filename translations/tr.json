@@ -1,0 +1,17 @@
+{
+  "Places": "Yerler",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Baş kısım, varlık kimliğinin binary_sensor.warning_ ile _1 arasındaki bölümüdür",
+  "Name": "Ad",
+  "Entity ID prefix": "Varlık kimliğinin başı",
+  "Warning slots": "Uyarı yerleri",
+  "Also show when there are no warnings": "Uyarı yokken de göster",
+  "Warning": "Uyarı",
+  "Minor": "Hafif",
+  "Moderate": "Orta",
+  "Severe": "Ciddi",
+  "Extreme": "Çok ciddi",
+  "Start": "Başlangıç",
+  "End": "Bitiş",
+  "Details": "Ayrıntılar",
+  "No official warnings for {0}": "{0} için resmî uyarı yok"
+}

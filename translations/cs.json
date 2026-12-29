@@ -1,0 +1,17 @@
+{
+  "Places": "Místa",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Začátek je část ID entity mezi binary_sensor.warning_ a _1",
+  "Name": "Název",
+  "Entity ID prefix": "Začátek ID entity",
+  "Warning slots": "Pozice pro výstrahy",
+  "Also show when there are no warnings": "Zobrazit i bez výstrah",
+  "Warning": "Výstraha",
+  "Minor": "Nízká",
+  "Moderate": "Mírná",
+  "Severe": "Vážná",
+  "Extreme": "Extrémní",
+  "Start": "Začátek",
+  "End": "Konec",
+  "Details": "Podrobnosti",
+  "No official warnings for {0}": "Žádné oficiální výstrahy pro {0}"
+}

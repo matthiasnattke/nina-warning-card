@@ -1,0 +1,17 @@
+{
+  "Places": "ადგილები",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "დასაწყისი არის ობიექტის ID-ის ნაწილი binary_sensor.warning_ და _1 შორის",
+  "Name": "სახელი",
+  "Entity ID prefix": "ობიექტის ID-ის დასაწყისი",
+  "Warning slots": "გაფრთხილების ადგილები",
+  "Also show when there are no warnings": "ჩვენება გაფრთხილების გარეშეც",
+  "Warning": "გაფრთხილება",
+  "Minor": "მსუბუქი",
+  "Moderate": "საშუალო სიმძიმის",
+  "Severe": "მძიმე",
+  "Extreme": "უკიდურესი",
+  "Start": "დასაწყისი",
+  "End": "დასასრული",
+  "Details": "დეტალები",
+  "No official warnings for {0}": "ოფიციალური გაფრთხილება არ არის: {0}"
+}

@@ -1,0 +1,17 @@
+{
+  "Places": "Τοποθεσίες",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Η αρχή είναι το τμήμα του αναγνωριστικού ανάμεσα στο binary_sensor.warning_ και το _1",
+  "Name": "Όνομα",
+  "Entity ID prefix": "Αρχή του αναγνωριστικού οντότητας",
+  "Warning slots": "Θέσεις προειδοποιήσεων",
+  "Also show when there are no warnings": "Εμφάνιση και όταν δεν υπάρχουν προειδοποιήσεις",
+  "Warning": "Προειδοποίηση",
+  "Minor": "Μικρή",
+  "Moderate": "Μέτρια",
+  "Severe": "Σοβαρή",
+  "Extreme": "Ακραία",
+  "Start": "Αρχή",
+  "End": "Τέλος",
+  "Details": "Λεπτομέρειες",
+  "No official warnings for {0}": "Καμία επίσημη προειδοποίηση για {0}"
+}

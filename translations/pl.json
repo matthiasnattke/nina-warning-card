@@ -1,0 +1,17 @@
+{
+  "Places": "Miejsca",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Początek to część ID encji między binary_sensor.warning_ a _1",
+  "Name": "Nazwa",
+  "Entity ID prefix": "Początek ID encji",
+  "Warning slots": "Miejsca na ostrzeżenia",
+  "Also show when there are no warnings": "Pokazuj także przy braku ostrzeżeń",
+  "Warning": "Ostrzeżenie",
+  "Minor": "Niewielkie",
+  "Moderate": "Umiarkowane",
+  "Severe": "Poważne",
+  "Extreme": "Ekstremalne",
+  "Start": "Początek",
+  "End": "Koniec",
+  "Details": "Szczegóły",
+  "No official warnings for {0}": "Brak oficjalnych ostrzeżeń dla {0}"
+}

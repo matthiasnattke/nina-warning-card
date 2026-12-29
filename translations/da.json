@@ -1,0 +1,17 @@
+{
+  "Places": "Steder",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Begyndelsen er den del af entitets-id'et, der står mellem binary_sensor.warning_ og _1",
+  "Name": "Navn",
+  "Entity ID prefix": "Begyndelsen af entitets-id'et",
+  "Warning slots": "Varselspladser",
+  "Also show when there are no warnings": "Vis også, når der ikke er varsler",
+  "Warning": "Varsel",
+  "Minor": "Mindre",
+  "Moderate": "Moderat",
+  "Severe": "Alvorlig",
+  "Extreme": "Ekstrem",
+  "Start": "Start",
+  "End": "Slut",
+  "Details": "Detaljer",
+  "No official warnings for {0}": "Ingen officielle varsler for {0}"
+}

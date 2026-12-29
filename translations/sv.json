@@ -1,0 +1,17 @@
+{
+  "Places": "Platser",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Början är den del av entitets-ID:t som står mellan binary_sensor.warning_ och _1",
+  "Name": "Namn",
+  "Entity ID prefix": "Början av entitets-ID",
+  "Warning slots": "Varningsplatser",
+  "Also show when there are no warnings": "Visa även när det inte finns några varningar",
+  "Warning": "Varning",
+  "Minor": "Liten",
+  "Moderate": "Måttlig",
+  "Severe": "Allvarlig",
+  "Extreme": "Extrem",
+  "Start": "Start",
+  "End": "Slut",
+  "Details": "Detaljer",
+  "No official warnings for {0}": "Inga officiella varningar för {0}"
+}

@@ -1,0 +1,17 @@
+{
+  "Places": "Վայրեր",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Սկիզբը օբյեկտի ID-ի մասն է binary_sensor.warning_ և _1 միջև",
+  "Name": "Անուն",
+  "Entity ID prefix": "Օբյեկտի ID-ի սկիզբ",
+  "Warning slots": "Զգուշացումների տեղեր",
+  "Also show when there are no warnings": "Ցույց տալ նաև առանց զգուշացումների",
+  "Warning": "Զգուշացում",
+  "Minor": "Թեթև",
+  "Moderate": "Միջին",
+  "Severe": "Լուրջ",
+  "Extreme": "Ծայրահեղ",
+  "Start": "Սկիզբ",
+  "End": "Վերջ",
+  "Details": "Մանրամասներ",
+  "No official warnings for {0}": "{0}-ի համար պաշտոնական զգուշացումներ չկան"
+}

@@ -1,0 +1,17 @@
+{
+  "Places": "Uertschaften",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Den Ufank ass den Deel vun der Entitéits-ID tëscht binary_sensor.warning_ an _1",
+  "Name": "Numm",
+  "Entity ID prefix": "Ufank vun der Entitéits-ID",
+  "Warning slots": "Warnplazen",
+  "Also show when there are no warnings": "Och ouni Warnunge weisen",
+  "Warning": "Warnung",
+  "Minor": "Geréng",
+  "Moderate": "Mëttel",
+  "Severe": "Eescht",
+  "Extreme": "Extrem",
+  "Start": "Ufank",
+  "End": "Enn",
+  "Details": "Detailer",
+  "No official warnings for {0}": "Keng offiziell Warnunge fir {0}"
+}

@@ -1,0 +1,17 @@
+{
+  "Places": "Kraji",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Začetek je del ID-ja entitete med binary_sensor.warning_ in _1",
+  "Name": "Ime",
+  "Entity ID prefix": "Začetek ID-ja entitete",
+  "Warning slots": "Mesta za opozorila",
+  "Also show when there are no warnings": "Pokaži tudi, ko ni opozoril",
+  "Warning": "Opozorilo",
+  "Minor": "Manjše",
+  "Moderate": "Zmerno",
+  "Severe": "Hudo",
+  "Extreme": "Izjemno",
+  "Start": "Začetek",
+  "End": "Konec",
+  "Details": "Podrobnosti",
+  "No official warnings for {0}": "Ni uradnih opozoril za {0}"
+}

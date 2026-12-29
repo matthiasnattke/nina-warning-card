@@ -1,0 +1,17 @@
+{
+  "Places": "இடங்கள்",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "தொடக்கம் என்பது உருப்படி ID-இல் binary_sensor.warning_ மற்றும் _1 இடையேயான பகுதி",
+  "Name": "பெயர்",
+  "Entity ID prefix": "உருப்படி ID-இன் தொடக்கம்",
+  "Warning slots": "எச்சரிக்கை இடங்கள்",
+  "Also show when there are no warnings": "எச்சரிக்கை இல்லாதபோதும் காட்டு",
+  "Warning": "எச்சரிக்கை",
+  "Minor": "சிறியது",
+  "Moderate": "மிதமானது",
+  "Severe": "கடுமையானது",
+  "Extreme": "மிகக் கடுமையானது",
+  "Start": "தொடக்கம்",
+  "End": "முடிவு",
+  "Details": "விவரங்கள்",
+  "No official warnings for {0}": "{0}-க்கு அதிகாரப்பூர்வ எச்சரிக்கை இல்லை"
+}

@@ -1,0 +1,17 @@
+{
+  "Places": "Vendet",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Fillimi është pjesa e ID-së së entitetit midis binary_sensor.warning_ dhe _1",
+  "Name": "Emri",
+  "Entity ID prefix": "Fillimi i ID-së së entitetit",
+  "Warning slots": "Vendet e paralajmërimeve",
+  "Also show when there are no warnings": "Shfaq edhe kur nuk ka paralajmërime",
+  "Warning": "Paralajmërim",
+  "Minor": "I lehtë",
+  "Moderate": "Mesatar",
+  "Severe": "I rëndë",
+  "Extreme": "Ekstrem",
+  "Start": "Fillimi",
+  "End": "Fundi",
+  "Details": "Hollësi",
+  "No official warnings for {0}": "Nuk ka paralajmërime zyrtare për {0}"
+}

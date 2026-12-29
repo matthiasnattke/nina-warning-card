@@ -1,0 +1,17 @@
+{
+  "Places": "স্থানগুলো",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "শুরুর অংশটি হলো এনটিটি ID-র binary_sensor.warning_ ও _1-এর মাঝের অংশ",
+  "Name": "নাম",
+  "Entity ID prefix": "এনটিটি ID-র শুরুর অংশ",
+  "Warning slots": "সতর্কতার ঘর",
+  "Also show when there are no warnings": "সতর্কতা না থাকলেও দেখান",
+  "Warning": "সতর্কতা",
+  "Minor": "সামান্য",
+  "Moderate": "মাঝারি",
+  "Severe": "গুরুতর",
+  "Extreme": "চরম",
+  "Start": "শুরু",
+  "End": "শেষ",
+  "Details": "বিস্তারিত",
+  "No official warnings for {0}": "{0}-এর জন্য কোনো সরকারি সতর্কতা নেই"
+}

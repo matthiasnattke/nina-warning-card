@@ -1,0 +1,17 @@
+{
+  "Places": "Места",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Начало – это часть ID объекта между binary_sensor.warning_ и _1",
+  "Name": "Название",
+  "Entity ID prefix": "Начало ID объекта",
+  "Warning slots": "Места для предупреждений",
+  "Also show when there are no warnings": "Показывать и без предупреждений",
+  "Warning": "Предупреждение",
+  "Minor": "Слабое",
+  "Moderate": "Умеренное",
+  "Severe": "Серьёзное",
+  "Extreme": "Чрезвычайное",
+  "Start": "Начало",
+  "End": "Конец",
+  "Details": "Подробности",
+  "No official warnings for {0}": "Официальных предупреждений нет: {0}"
+}

@@ -1,0 +1,17 @@
+{
+  "Places": "Llocs",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "L'inici és la part de l'ID de l'entitat entre binary_sensor.warning_ i _1",
+  "Name": "Nom",
+  "Entity ID prefix": "Inici de l'ID de l'entitat",
+  "Warning slots": "Posicions d'avís",
+  "Also show when there are no warnings": "Mostra-ho també quan no hi ha avisos",
+  "Warning": "Avís",
+  "Minor": "Lleu",
+  "Moderate": "Moderat",
+  "Severe": "Greu",
+  "Extreme": "Extrem",
+  "Start": "Inici",
+  "End": "Final",
+  "Details": "Detalls",
+  "No official warnings for {0}": "Cap avís oficial per a {0}"
+}

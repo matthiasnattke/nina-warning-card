@@ -1,0 +1,17 @@
+{
+  "Places": "Địa điểm",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Phần đầu là đoạn của ID thực thể nằm giữa binary_sensor.warning_ và _1",
+  "Name": "Tên",
+  "Entity ID prefix": "Phần đầu của ID thực thể",
+  "Warning slots": "Số ô cảnh báo",
+  "Also show when there are no warnings": "Hiện cả khi không có cảnh báo",
+  "Warning": "Cảnh báo",
+  "Minor": "Nhẹ",
+  "Moderate": "Trung bình",
+  "Severe": "Nghiêm trọng",
+  "Extreme": "Cực kỳ nghiêm trọng",
+  "Start": "Bắt đầu",
+  "End": "Kết thúc",
+  "Details": "Chi tiết",
+  "No official warnings for {0}": "Không có cảnh báo chính thức cho {0}"
+}

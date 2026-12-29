@@ -1,0 +1,17 @@
+{
+  "Places": "地点",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "前缀是实体 ID 中 binary_sensor.warning_ 与 _1 之间的部分",
+  "Name": "名称",
+  "Entity ID prefix": "实体 ID 前缀",
+  "Warning slots": "预警位数",
+  "Also show when there are no warnings": "没有预警时也显示",
+  "Warning": "预警",
+  "Minor": "轻微",
+  "Moderate": "中等",
+  "Severe": "严重",
+  "Extreme": "极其严重",
+  "Start": "开始",
+  "End": "结束",
+  "Details": "详情",
+  "No official warnings for {0}": "{0} 没有官方预警"
+}

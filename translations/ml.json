@@ -1,0 +1,17 @@
+{
+  "Places": "സ്ഥലങ്ങൾ",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "എന്റിറ്റി ID-യിൽ binary_sensor.warning_ , _1 എന്നിവയ്ക്കിടയിലുള്ള ഭാഗമാണ് തുടക്കം",
+  "Name": "പേര്",
+  "Entity ID prefix": "എന്റിറ്റി ID-യുടെ തുടക്കം",
+  "Warning slots": "മുന്നറിയിപ്പ് സ്ഥാനങ്ങൾ",
+  "Also show when there are no warnings": "മുന്നറിയിപ്പില്ലാത്തപ്പോഴും കാണിക്കുക",
+  "Warning": "മുന്നറിയിപ്പ്",
+  "Minor": "ചെറുത്",
+  "Moderate": "മിതമായത്",
+  "Severe": "ഗുരുതരം",
+  "Extreme": "അതീവ ഗുരുതരം",
+  "Start": "തുടക്കം",
+  "End": "അവസാനം",
+  "Details": "വിശദാംശങ്ങൾ",
+  "No official warnings for {0}": "{0}-ന് ഔദ്യോഗിക മുന്നറിയിപ്പുകളില്ല"
+}

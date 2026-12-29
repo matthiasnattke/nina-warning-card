@@ -1,0 +1,17 @@
+{
+  "Places": "جگہیں",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "آغاز اینٹٹی ID کا وہ حصہ ہے جو binary_sensor.warning_ اور _1 کے درمیان ہے",
+  "Name": "نام",
+  "Entity ID prefix": "اینٹٹی ID کا آغاز",
+  "Warning slots": "تنبیہ کی جگہیں",
+  "Also show when there are no warnings": "تنبیہ نہ ہو تب بھی دکھائیں",
+  "Warning": "تنبیہ",
+  "Minor": "معمولی",
+  "Moderate": "درمیانی",
+  "Severe": "شدید",
+  "Extreme": "انتہائی",
+  "Start": "آغاز",
+  "End": "اختتام",
+  "Details": "تفصیلات",
+  "No official warnings for {0}": "{0} کے لیے کوئی سرکاری تنبیہ نہیں"
+}

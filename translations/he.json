@@ -1,0 +1,17 @@
+{
+  "Places": "מקומות",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "ההתחלה היא החלק במזהה הישות שבין binary_sensor.warning_ לבין _1",
+  "Name": "שם",
+  "Entity ID prefix": "תחילת מזהה הישות",
+  "Warning slots": "מקומות אזהרה",
+  "Also show when there are no warnings": "הצגה גם כשאין אזהרות",
+  "Warning": "אזהרה",
+  "Minor": "קלה",
+  "Moderate": "בינונית",
+  "Severe": "חמורה",
+  "Extreme": "קיצונית",
+  "Start": "התחלה",
+  "End": "סיום",
+  "Details": "פרטים",
+  "No official warnings for {0}": "אין אזהרות רשמיות עבור {0}"
+}

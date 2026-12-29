@@ -1,0 +1,17 @@
+{
+  "Places": "장소",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "앞부분은 엔티티 ID에서 binary_sensor.warning_ 과 _1 사이의 부분입니다",
+  "Name": "이름",
+  "Entity ID prefix": "엔티티 ID 앞부분",
+  "Warning slots": "경보 칸 수",
+  "Also show when there are no warnings": "경보가 없을 때도 표시",
+  "Warning": "경보",
+  "Minor": "경미",
+  "Moderate": "보통",
+  "Severe": "심각",
+  "Extreme": "매우 심각",
+  "Start": "시작",
+  "End": "종료",
+  "Details": "세부 정보",
+  "No official warnings for {0}": "{0}에 대한 공식 경보 없음"
+}

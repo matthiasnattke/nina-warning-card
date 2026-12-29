@@ -1,0 +1,17 @@
+{
+  "Places": "Места",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Почетак је део ID-а ентитета између binary_sensor.warning_ и _1",
+  "Name": "Назив",
+  "Entity ID prefix": "Почетак ID-а ентитета",
+  "Warning slots": "Места за упозорења",
+  "Also show when there are no warnings": "Прикажи и кад нема упозорења",
+  "Warning": "Упозорење",
+  "Minor": "Мање",
+  "Moderate": "Умерено",
+  "Severe": "Озбиљно",
+  "Extreme": "Екстремно",
+  "Start": "Почетак",
+  "End": "Крај",
+  "Details": "Детаљи",
+  "No official warnings for {0}": "Нема званичних упозорења за {0}"
+}

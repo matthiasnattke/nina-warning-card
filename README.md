@@ -15,7 +15,7 @@ Shows official warnings from the **NINA** integration (German federal warning ap
 - Colour by severity (minor, moderate, severe, extreme), icon by type (storm, thunderstorm, ice, frost, snow, rain, heat, fog, flood, fire).
 - Start and end in plain words (“today 18:00”, “tomorrow 06:00”), link to details.
 - Hides itself when there is nothing to warn about (or shows a calm line with `show_empty: true`).
-- English and German texts, following the user's language.
+- Texts in **all languages of Home Assistant**, following the user's language.
 
 ## Installation
 
@@ -33,8 +33,8 @@ Shows official warnings from the **NINA** integration (German federal warning ap
 
 ### 2. Manual installation
 
-1. Download [`nina-warning-card.js`](https://github.com/matthiasnattke/nina-warning-card/raw/main/nina-warning-card.js).
-2. Copy it to `<config>/www/`.
+1. Download [`nina-warning-card.js`](https://github.com/matthiasnattke/nina-warning-card/raw/main/nina-warning-card.js) and, for languages other than English and German, [`nina-warning-card-lang.js`](https://github.com/matthiasnattke/nina-warning-card/raw/main/nina-warning-card-lang.js).
+2. Copy both to the same folder, `<config>/www/`. Only the first one is added as a resource.
 3. **Settings > Dashboards** → ⋮ → **Resources** → add `/local/nina-warning-card.js` as *JavaScript module*.
 4. Reload the browser.
 
@@ -42,7 +42,7 @@ Set up the [NINA integration](https://www.home-assistant.io/integrations/nina/) 
 
 ## Options
 
-All common options can be set in the **visual editor** (English and German). Only the sensor suffixes (`keys`) still need the code editor. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick a warning of the NINA integration.
+All common options can be set in the **visual editor**. Only the sensor suffixes (`keys`) still need the code editor. From Home Assistant 2026.6 on, the card is also **suggested** when you add a card *by entity* and pick a warning of the NINA integration.
 
 | Option | Description |
 |---|---|
@@ -74,7 +74,7 @@ Amtliche Warnungen aus der NINA-Integration für mehrere Orte zusammengefasst: g
 - Animations stop when the system asks for reduced motion.
 - Text contrast is checked in the light and dark default theme (WCAG AA).
 - Times follow your Home Assistant profile (12 or 24 hours). NINA covers Germany only.
-- Texts are available in English and German; other languages fall back to English. Translations are welcome as a pull request.
+- Texts are available in all 65 languages and variants Home Assistant offers. English and German are maintained by the author; the others were translated by an AI (Claude) and still need a native speaker's eye. **Something sounds odd? [Improving a translation](TRANSLATING.md) takes two minutes and no programming.**
 
 ## ☕ Support this project
 

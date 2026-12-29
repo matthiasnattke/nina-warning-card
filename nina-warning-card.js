@@ -2,7 +2,24 @@
    The same warning (same ID) is shown once with all affected places. Colour by severity, icon by type.
    MIT License – see LICENSE */
 const NWC_VERSION = '1.1.0';
-const NWC_LANG = (h) => { const l = ((h && ((h.locale && h.locale.language) || h.language)) || 'en').slice(0, 2); return l === 'de' ? 'de' : 'en'; };
+// English and German are built in. All other languages of Home Assistant are in nina-warning-card-lang.js (made from translations/*.json) and are loaded when needed.
+const NWC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
+const NWC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
+const NWC_CARDS = new Set(), NWC_WAIT = {};
+const NWC_LOAD = (l) => {
+  if (NWC_WAIT[l]) return;
+  NWC_WAIT[l] = import(new URL('./nina-warning-card-lang.js?v=' + NWC_VERSION, import.meta.url)).then((m) => {
+    const x = m.load(l); if (!x) return;
+    NWC_FORM[l] = x.NWC_FORM; NWC_I18N[l] = x.NWC_I18N;
+    NWC_CARDS.forEach((ref) => { const c = ref.deref(); if (!c) { NWC_CARDS.delete(ref); return; } const h = c._hass || c._h; if (h) { c._sig = null; c.hass = h; } });
+  }).catch((e) => console.warn('nina-warning-card: language file not loaded, texts stay in English', e));
+};
+const NWC_LANG = (h) => {
+  const w = String((h && ((h.locale && h.locale.language) || h.language)) || 'en'), l = NWC_ALIAS[w] || (NWC_CODES.includes(w) ? w : w.split('-')[0]);
+  if (NWC_I18N[l]) return l;
+  if (NWC_CODES.includes(l)) NWC_LOAD(l);
+  return 'en';
+};
 const NWC_I18N = {
   en: { warning: 'Warning', sev: { minor: 'Minor', moderate: 'Moderate', severe: 'Severe', extreme: 'Extreme' }, from: 'from', until: 'until', today: 'today', tomorrow: 'tomorrow', clock: '', details: 'Details ›', none: (p) => `✅ No official warnings for ${p}` },
   de: { warning: 'Warnung', sev: { minor: 'Hinweis', moderate: 'Markant', severe: 'Unwetter', extreme: 'Extremes Unwetter' }, from: 'ab', until: 'bis', today: 'heute', tomorrow: 'morgen', clock: ' Uhr', details: 'Details ›', none: (p) => `✅ Keine amtlichen Warnungen für ${p}` },
@@ -35,15 +52,24 @@ const NWC_SYNC = (h) => {
 };
 // Accessibility: keyboard operation, names for screen readers, visible focus, no motion when the system asks for it.
 const NWC_A11Y = (card, o) => {
+  if (!card._i18n) { card._i18n = true; NWC_CARDS.add(new WeakRef(card)); }
   const root = card.shadowRoot; if (!root || root._a11y) return; root._a11y = true;
-  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
+  try { const s = new CSSStyleSheet(); s.replaceSync('@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}svg{direction:ltr}:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid var(--primary-color,#03a9f4);outline-offset:-2px}'); root.adoptedStyleSheets = [...root.adoptedStyleSheets, s]; } catch (e) { /* old browser */ }
   const all = (q) => (q ? [...root.querySelectorAll(q)] : []), set = (e, k, v) => { if (v && !e.hasAttribute(k)) e.setAttribute(k, v); }, txt = (e) => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
   const foc = () => all('button,a[href],input,select,[tabindex="0"]');
   // Name of a field or group: the label in front of it; for a switch the chosen side.
   const before = (e) => { for (let n = e; n && n !== root; n = n.parentNode) for (let p = n.previousElementSibling; p; p = p.previousElementSibling) if (p.matches(o.label)) return txt(p.querySelector('.on') || p); return ''; };
   const calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   let last = null;
+  // Right-to-left languages: a number and its unit stay together and in their order.
+  const ltr = () => {
+    if (getComputedStyle(card).direction !== 'rtl') return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) l.push(w.currentNode);
+    const unit = '(?:°[CF]?|%|mph|km\\/h|m\\/s|kn|Bft|mm|cm|in|hPa|mbar|inHg|mmHg|kPa|psi|kg|g|AM|PM|min|h|s)(?:\\/h)?(?![A-Za-z])(?:\\s?\\/\\s?3\\s?h)?', num = '\\d(?:[\\d.,:/–]*\\d)?'; const re = new RegExp(`(?<![\\w.,])(?:[-+−]?${num}\\s?${unit}|[-+−]${num})|°[CF]`, 'g');
+    l.forEach((n) => { if (/[\d°]/.test(n.data) && !n.data.includes('\u2066') && !n.parentNode.closest('style,svg,option')) n.data = n.data.replace(re, '\u2066$&\u2069'); });
+  };
   const run = () => {
+    ltr();
     all(o.keys).forEach((e) => { if (!e.matches('button,a')) { set(e, 'tabindex', '0'); set(e, 'role', 'button'); } });
     all(o.toggles).forEach((e) => set(e, 'aria-pressed', String(e.classList.contains('on'))));
     all(o.hide).forEach((e) => set(e, 'aria-hidden', 'true'));
@@ -58,7 +84,7 @@ const NWC_A11Y = (card, o) => {
   root.addEventListener('focusin', (e) => { last = { el: e.target, i: foc().indexOf(e.target) }; });
   root.addEventListener('focusout', (e) => { const el = e.target; setTimeout(() => { if (last && last.el === el && el.isConnected) last = null; }); });
   root.addEventListener('keydown', (e) => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && o.keys && t.matches(o.keys) && !t.matches('button,a')) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true })); } });
-  new MutationObserver(run).observe(root, { childList: true }); run();
+  new MutationObserver(run).observe(root, { childList: true });  new MutationObserver(ltr).observe(root, { childList: true, subtree: true }); run();
 };
 class NinaWarningCard extends HTMLElement {
   static getStubConfig(h) { const p = nwcPlaces(h); return { places: p.length ? p : [{ name: 'My town', prefix: '' }] }; }
@@ -127,3 +153,4 @@ if (!customElements.get('nina-warning-card')) customElements.define('nina-warnin
 window.customCards = window.customCards || [];
 if (!window.customCards.some((c) => c.type === 'nina-warning-card')) window.customCards.push({ type: 'nina-warning-card', name: 'NINA Warning Card', description: 'Official warnings (NINA) for several places, merged and coloured by severity', getEntitySuggestion: (h, id) => { const all = nwcPlaces(h), p = all.find((x) => id.startsWith(`binary_sensor.warning_${x.prefix}_`) && /^\d+$/.test(id.slice(`binary_sensor.warning_${x.prefix}_`.length))); if (!p) return null; const type = 'custom:nina-warning-card', de = NWC_LANG(h) === 'de'; return all.length > 1 ? [{ label: p.name, config: { type, places: [p], show_empty: true } }, { label: de ? 'Alle Orte' : 'All places', config: { type, places: all, show_empty: true } }] : { config: { type, places: [p], show_empty: true } }; } });
 console.info(`%c NINA-WARNING-CARD %c ${NWC_VERSION} `, 'color:#fff;background:#e5484d;font-weight:700', 'color:#e5484d;background:#fff');
+{ const el = document.querySelector('home-assistant'); if (el && el.hass) NWC_LANG(el.hass); }

@@ -1,0 +1,17 @@
+{
+  "Places": "地點",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "前綴是實體 ID 中 binary_sensor.warning_ 與 _1 之間的部分",
+  "Name": "名稱",
+  "Entity ID prefix": "實體 ID 前綴",
+  "Warning slots": "警報位數",
+  "Also show when there are no warnings": "沒有警報時也顯示",
+  "Warning": "警報",
+  "Minor": "輕微",
+  "Moderate": "中等",
+  "Severe": "嚴重",
+  "Extreme": "極其嚴重",
+  "Start": "開始",
+  "End": "結束",
+  "Details": "詳細資料",
+  "No official warnings for {0}": "{0} 沒有官方警報"
+}

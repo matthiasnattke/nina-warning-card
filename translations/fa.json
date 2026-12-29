@@ -1,0 +1,17 @@
+{
+  "Places": "مکان‌ها",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "آغاز، بخشی از شناسه موجودیت میان binary_sensor.warning_ و _1 است",
+  "Name": "نام",
+  "Entity ID prefix": "آغاز شناسه موجودیت",
+  "Warning slots": "جایگاه‌های هشدار",
+  "Also show when there are no warnings": "نمایش حتی بدون هشدار",
+  "Warning": "هشدار",
+  "Minor": "خفیف",
+  "Moderate": "متوسط",
+  "Severe": "شدید",
+  "Extreme": "بسیار شدید",
+  "Start": "آغاز",
+  "End": "پایان",
+  "Details": "جزئیات",
+  "No official warnings for {0}": "هشدار رسمی برای {0} نیست"
+}

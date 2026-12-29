@@ -1,0 +1,17 @@
+{
+  "Places": "Áiteanna",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "Is é an tús an chuid den aitheantas idir binary_sensor.warning_ agus _1",
+  "Name": "Ainm",
+  "Entity ID prefix": "Tús aitheantas an aonáin",
+  "Warning slots": "Áiteanna rabhaidh",
+  "Also show when there are no warnings": "Taispeáin freisin nuair nach bhfuil rabhaidh ann",
+  "Warning": "Rabhadh",
+  "Minor": "Beag",
+  "Moderate": "Measartha",
+  "Severe": "Tromchúiseach",
+  "Extreme": "Fíorthromchúiseach",
+  "Start": "Tús",
+  "End": "Deireadh",
+  "Details": "Sonraí",
+  "No official warnings for {0}": "Gan rabhaidh oifigiúla do {0}"
+}

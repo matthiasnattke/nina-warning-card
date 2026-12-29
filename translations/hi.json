@@ -1,0 +1,17 @@
+{
+  "Places": "स्थान सूची",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "शुरुआत एंटिटी ID का वह भाग है जो binary_sensor.warning_ और _1 के बीच है",
+  "Name": "नाम",
+  "Entity ID prefix": "एंटिटी ID की शुरुआत",
+  "Warning slots": "चेतावनी की जगहें",
+  "Also show when there are no warnings": "चेतावनी न हो तब भी दिखाएँ",
+  "Warning": "चेतावनी",
+  "Minor": "मामूली",
+  "Moderate": "मध्यम",
+  "Severe": "गंभीर",
+  "Extreme": "अत्यंत गंभीर",
+  "Start": "शुरुआत",
+  "End": "अंत",
+  "Details": "विवरण",
+  "No official warnings for {0}": "{0} के लिए कोई आधिकारिक चेतावनी नहीं"
+}

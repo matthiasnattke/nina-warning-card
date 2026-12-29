@@ -1,0 +1,17 @@
+{
+  "Places": "Lokoj",
+  "The prefix is the part of the entity ID between binary_sensor.warning_ and _1": "La komenco estas la parto de la identigilo inter binary_sensor.warning_ kaj _1",
+  "Name": "Nomo",
+  "Entity ID prefix": "Komenco de la identigilo",
+  "Warning slots": "Avertaj lokoj",
+  "Also show when there are no warnings": "Montri ankaŭ kiam ne estas avertoj",
+  "Warning": "Averto",
+  "Minor": "Eta",
+  "Moderate": "Modera",
+  "Severe": "Grava",
+  "Extreme": "Ekstrema",
+  "Start": "Komenco",
+  "End": "Fino",
+  "Details": "Detaloj",
+  "No official warnings for {0}": "Neniuj oficialaj avertoj por {0}"
+}
