@@ -1,7 +1,7 @@
 /* NINA Warning Card – official warnings (German NINA integration) for several places, merged.
    The same warning (same ID) is shown once with all affected places. Colour by severity, icon by type.
    MIT License – see LICENSE */
-const NWC_VERSION = '1.1.0';
+const NWC_VERSION = '1.2.0';
 // English and German are built in. All other languages of Home Assistant are in nina-warning-card-lang.js (made from translations/*.json) and are loaded when needed.
 const NWC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
 const NWC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
@@ -87,7 +87,7 @@ const NWC_A11Y = (card, o) => {
   new MutationObserver(run).observe(root, { childList: true });  new MutationObserver(ltr).observe(root, { childList: true, subtree: true }); run();
 };
 class NinaWarningCard extends HTMLElement {
-  static getStubConfig(h) { const p = nwcPlaces(h); return { places: p.length ? p : [{ name: 'My town', prefix: '' }] }; }
+  static getStubConfig(h) { const p = nwcPlaces(h); return { places: p.length ? p : [{ name: 'My town', prefix: '' }], show_empty: true }; }
   static getConfigForm() {
     const T = NWC_UI(NWC_FORM);
     return {
@@ -151,6 +151,6 @@ ha-card{padding:0;display:flex;flex-direction:column;gap:8px;background:transpar
 }
 if (!customElements.get('nina-warning-card')) customElements.define('nina-warning-card', NinaWarningCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'nina-warning-card')) window.customCards.push({ type: 'nina-warning-card', name: 'NINA Warning Card', description: 'Official warnings (NINA) for several places, merged and coloured by severity', getEntitySuggestion: (h, id) => { const all = nwcPlaces(h), p = all.find((x) => id.startsWith(`binary_sensor.warning_${x.prefix}_`) && /^\d+$/.test(id.slice(`binary_sensor.warning_${x.prefix}_`.length))); if (!p) return null; const type = 'custom:nina-warning-card', de = NWC_LANG(h) === 'de'; return all.length > 1 ? [{ label: p.name, config: { type, places: [p], show_empty: true } }, { label: de ? 'Alle Orte' : 'All places', config: { type, places: all, show_empty: true } }] : { config: { type, places: [p], show_empty: true } }; } });
+if (!window.customCards.some((c) => c.type === 'nina-warning-card')) window.customCards.push({ type: 'nina-warning-card', name: 'NINA Warning Card', description: 'Official warnings (NINA) for several places, merged and coloured by severity', preview: true, documentationURL: 'https://github.com/matthiasnattke/nina-warning-card', getEntitySuggestion: (h, id) => { const all = nwcPlaces(h), p = all.find((x) => id.startsWith(`binary_sensor.warning_${x.prefix}_`) && /^\d+$/.test(id.slice(`binary_sensor.warning_${x.prefix}_`.length))); if (!p) return null; const type = 'custom:nina-warning-card', de = NWC_LANG(h) === 'de'; return all.length > 1 ? [{ label: p.name, config: { type, places: [p], show_empty: true } }, { label: de ? 'Alle Orte' : 'All places', config: { type, places: all, show_empty: true } }] : { config: { type, places: [p], show_empty: true } }; } });
 console.info(`%c NINA-WARNING-CARD %c ${NWC_VERSION} `, 'color:#fff;background:#e5484d;font-weight:700', 'color:#e5484d;background:#fff');
 { const el = document.querySelector('home-assistant'); if (el && el.hass) NWC_LANG(el.hass); }
