@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/matthiasnattke/nina-warning-card/main/images/icon.png" alt="" width="96" height="96">
+</p>
+
 # NINA Warning Card
 
 <p align="center">
